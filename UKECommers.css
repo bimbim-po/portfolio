@@ -1,0 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing:border-box;
+}
+
+html, body {
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  background-color: #ebebeb; /* light mode fallback */
+}
+
+/* =============navbar============ */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  color: rgb(26, 26, 26);
+}
+
+.navbar .nav-links a{
+  color: #0a0a0a;
+}
+
+.navbar .hamburger{
+  color: #0a0a0a;
+}
+
+.navbar .mobile-menu a{
+  color: #0a0a0a;
+}
+
+/* Logo */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #90cdf4;
+}
+
+/* Hamburger Icon */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-menu a {
+  margin: 0.5rem 0;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+}
+
+/* =============================== */
+
+.news-glass {
+  margin-top: 50px;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.news-container {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  animation: fadeIn 0.8s ease;
+}
+
+.news-image {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.news-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #000000;
+}
+
+.news-date {
+  font-size: 0.9rem;
+  color: #242424;
+  margin-bottom: 1.5rem;
+}
+
+.news-content p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #272727;
+}
+
+@media (max-width: 768px) {
+  .news-container {
+    padding: 1rem;
+  }
+
+  .news-title {
+    font-size: 1.5rem;
+  }
+
+  .news-content p {
+    font-size: 0.95rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================darkmode======================= */
+
+/* ========navbar========= */
+
+.dark-mode .logo {
+  color: #ebebeb;
+}
+
+.dark-mode .nav-links a{
+  color: #d1d5db;
+}
+
+/* ======================= */
+
+.dark-mode, 
+.dark-mode html, 
+.dark-mode body {
+  background-color: #111827 !important;
+  background: linear-gradient(to right, #111827, #1f2937, #374151) !important;
+}
+
+.dark-mode .news-title,
+.dark-mode .news-date, .dark-mode .news-content p{
+  color: #ebebeb;
+}
+
+.dark-mode .news-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .news-card {
+  background: rgba(255, 255, 255, 0.06);
+  /* color: #f1f5f9; */
+}
+
+.dark-mode .news-card p,
+.dark-mode .news-card h4 {
+  color: #d1d5db;
+}
+
+.news-content li{
+  line-height: 1.0;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #0c0c0c;
+}
+
+.dark-mode .news-content li{
+  line-height: 1.0;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+
+body, .news-container, .news-card {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
